@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2f3;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    form {
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      background: white;
+      width: 400px;
+      margin: 0 auto;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #0078D7;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    #output {
+      background: white;
+      width: 400px;
+      margin: 20px auto;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .warning {
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h2>College Registration Form</h2>
+
+  <form id="collegeForm">
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" placeholder="Enter your full name">
+    <div id="warnName" class="warning"></div>
+
+    <label for="age">Age:</label>
+    <input type="number" id="age" placeholder="Enter your age">
+    <div id="warnAge" class="warning"></div>
+
+    <label for="gender">Gender:</label>
+    <select id="gender">
+      <option value="">Select Gender</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+    <div id="warnGender" class="warning"></div>
+
+    <label for="course">Course:</label>
+    <select id="course">
+      <option value="">Select Course</option>
+      <option value="B.Tech">B.Tech</option>
+      <option value="B.Sc">B.Sc</option>
+      <option value="B.Com">B.Com</option>
+      <option value="BA">BA</option>
+    </select>
+    <div id="warnCourse" class="warning"></div>
+
+    <button type="button" onclick="registerStudent()">Register</button>
+  </form>
+
+  <div id="output"></div>
+
+  <script>
+    function registerStudent() {
+      // Clear previous warnings
+      document.getElementById("warnName").innerText = "";
+      document.getElementById("warnAge").innerText = "";
+      document.getElementById("warnGender").innerText = "";
+      document.getElementById("warnCourse").innerText = "";
+      document.getElementById("output").innerText = "";
+
+      // Get input values
+      let name = document.getElementById("name").value.trim();
+      let age = document.getElementById("age").value.trim();
+      let gender = document.getElementById("gender").value;
+      let course = document.getElementById("course").value;
+      let valid = true;
+
+      // Validation
+      if (name === "") {
+        document.getElementById("warnName").innerText = "Please enter your name.";
+        valid = false;
+      }
+      if (age === "" || age <= 0) {
+        document.getElementById("warnAge").innerText = "Please enter a valid age.";
+        valid = false;
+      }
+      if (gender === "") {
+        document.getElementById("warnGender").innerText = "Please select gender.";
+        valid = false;
+      }
+      if (course === "") {
+        document.getElementById("warnCourse").innerText = "Please select a course.";
+        valid = false;
+      }
+
+      // Display output if valid
+      if (valid) {
+        document.getElementById("output").innerHTML = `
+          <h3>Registration Successful!</h3>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Age:</strong> ${age}</p>
+          <p><strong>Gender:</strong> ${gender}</p>
+          <p><strong>Course:</strong> ${course}</p>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
+
